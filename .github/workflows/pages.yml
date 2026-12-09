@@ -24,12 +24,6 @@ jobs:
           git remote add origin "https://github.com/${{ github.repository }}.git"
           git fetch --depth=1 origin "${{ github.sha }}"
           git checkout FETCH_HEAD
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Generate formaten.js
-        run: python3 convertformaten.py
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
