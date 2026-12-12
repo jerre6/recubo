@@ -34,7 +34,7 @@
 
     <link rel="stylesheet" href="css/aos.css">
 
-    <link rel="stylesheet" href="css/style.css?v=8">
+    <link rel="stylesheet" href="css/style.css?v=9">
     <link rel="shortcut icon" type="image/png" href="images/favicon.png"/>
 </head>
 <body data-spy="scroll" data-target=".site-navbar-target" data-offset="200">
@@ -313,125 +313,100 @@
 
     </div>
 </div>
-<!--<div class="container">-->
-<!--    <div class="row mb-5">-->
-
-<!--        <div class="col-md-5 ml-auto mb-5 order-md-2" data-aos="fade-up" data-aos-delay="100">-->
-<!--            <img src="images/img_3.jpg" alt="Image" class="img-fluid rounded">-->
-<!--        </div>-->
-<!--        <div class="col-md-6 order-md-1" data-aos="fade-up">-->
-<!--            <div class="text-left pb-1 border-primary mb-4">-->
-<!--                <h2 class="text-primary">About Us</h2>-->
-<!--            </div>-->
-<!--            <p>-->
-<!--                text hier-->
-<!--            </p>-->
-
-<!--        </div>-->
-
-<!--    </div>-->
-<!--</div>-->
-
-<!--<div class="site-blocks-cover overlay inner-page-cover"-->
-<!--     style="background-image: url(images/hero_bg_2.jpg); background-attachment: fixed;">-->
-<!--    <div class="container">-->
-<!--        <div class="row align-items-center justify-content-center text-center">-->
-
-<!--            <div class="col-md-7" data-aos="fade-up">-->
-<!--                <a href="https://vimeo.com/channels/staffpicks/93951774"-->
-<!--                   class="play-single-big mb-4 d-inline-block popup-vimeo"><span class="icon-play"></span></a>-->
-<!--                <h2 class="text-white font-weight-light mb-5 h1">Watch The Video</h2>-->
-
-<!--            </div>-->
-<!--        </div>-->
-<!--    </div>-->
-<!--</div>-->
-
-
 <div class="site-blocks-cover overlay inner-page-cover"
      id="magazijn-image">
 </div>
 
 <div class="site-section bg-light" id="section-contact">
     <div class="container">
-        <div class="row justify-content-center mb-5">
+        <div class="row justify-content-center mb-4">
             <div class="col-md-7 text-center border-primary">
                 <h2 class="font-weight-light text-primary">Contacteer ons</h2>
             </div>
         </div>
         <div class="contact-intro">
-            <p class="mb-2">
-                Interesse in recuperatiedozen, restpartijen of nieuwe dozen? Neem gerust contact op via onderstaand formulier.
-            </p>
             <p class="mb-0">
-                Wij zijn ook steeds geïnteresseerd om recuperatiedozen en restpartijen op te kopen — hiervoor betalen we beduidend meer dan de prijs voor oud karton.
+                Vragen over formaten, prijzen of beschikbaarheid? Stuur ons een bericht of neem rechtstreeks contact op.
             </p>
         </div>
-        <div class="row">
+        <div class="row align-items-stretch">
 
             <div class="col-lg-7 mb-4 mb-lg-0">
 
                 <form id="contact-form" method="post" action="https://formspree.io/recuboheist@skynet.be"
-                      class="contact-card p-4 p-md-5 bg-white">
+                      class="contact-card p-4 p-md-5 bg-white h-100">
                     <div id="form" class="collapse show">
-                        <div class="row form-group">
-                            <div class="col-md-12">
+                        <div class="form-group mb-4">
+                            <span class="contact-label d-block">Waarmee kunnen we u helpen?</span>
+                            <div class="contact-intent-group" role="radiogroup" aria-label="Onderwerp">
+                                <label class="contact-intent-option">
+                                    <input type="radio" name="onderwerp" value="Dozen aankopen" checked>
+                                    <span>Dozen aankopen</span>
+                                </label>
+                                <label class="contact-intent-option">
+                                    <input type="radio" name="onderwerp" value="Dozen of restpartij verkopen">
+                                    <span>Dozen of restpartij verkopen</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 form-group">
                                 <label class="contact-label" for="firm-field">Firma</label>
-                                <input type="text" id="firm-field" class="form-control" name="firma">
+                                <input type="text" id="firm-field" class="form-control" name="firma"
+                                       autocomplete="organization" placeholder="Bedrijfsnaam (optioneel)">
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label class="contact-label" for="contact-person-field">Contactpersoon *</label>
+                                <input type="text" id="contact-person-field" class="form-control" name="contactpersoon"
+                                       autocomplete="name" placeholder="Uw naam" required>
                             </div>
                         </div>
 
-                        <div class="row form-group">
-                            <div class="col-md-12">
-                                <label class="contact-label" for="contact-person-field">Contactpersoon</label>
-                                <input type="text" id="contact-person-field" class="form-control" name="contactpersoon">
-                            </div>
-                        </div>
-                        
-                        <div class="row form-group">
-                            <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-6 form-group">
                                 <label class="contact-label" for="phone-field">Telefoonnummer</label>
-                                <input type="tel" id="phone-field" class="form-control" name="phone">
+                                <input type="tel" id="phone-field" class="form-control" name="phone"
+                                       autocomplete="tel" placeholder="015 ... of 04...">
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label class="contact-label" for="email-field">E-mail *</label>
+                                <input type="email" id="email-field" class="form-control" name="email"
+                                       autocomplete="email" placeholder="naam@bedrijf.be" required>
                             </div>
                         </div>
 
-                        <div class="row form-group">
-
-                            <div class="col-md-12">
-                                <label class="contact-label" for="email-field">E-mail</label>
-                                <input type="email" id="email-field" class="form-control" name="email">
-                            </div>
-                        </div>
-
-                        <div class="row form-group">
-                            <div class="col-md-12">
-                                <label class="contact-label" for="message-field">Bericht</label>
-                                <textarea name="bericht" id="message-field" cols="30" rows="5"
-                                          class="form-control"></textarea>
-                            </div>
+                        <div class="form-group">
+                            <label class="contact-label" for="message-field">Bericht *</label>
+                            <textarea name="bericht" id="message-field" rows="4"
+                                      class="form-control"
+                                      placeholder="Gewenst formaat, aantal of omschrijving van uw aanbod..." required></textarea>
                         </div>
                     </div>
 
-                    <div class="row form-group mb-0">
-                        <div class="col-md-12">
-                            <input id="submit-button" type="submit" value="Verstuur bericht"
-                                   class="btn btn-primary py-3 px-4 text-white">
-                        </div>
+                    <div class="form-group mb-0 pt-1">
+                        <input id="submit-button" type="submit" value="Verstuur bericht"
+                               class="btn btn-primary py-3 px-4 text-white">
                     </div>
 
 
                 </form>
             </div>
-            <div class="col-lg-5">
+            <div class="col-lg-5 d-flex flex-column contact-side-col">
 
-                <div class="contact-card p-4 p-md-5 bg-white h-100">
+                <div class="contact-card p-4 p-md-5 bg-white">
                     <div class="contact-info-item">
                         <div class="contact-info-icon" aria-hidden="true">
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                         </div>
                         <div>
                             <p class="contact-info-label">Adres</p>
-                            <p class="mb-0">Streepweg 6<br>2220 Heist-op-den-Berg</p>
+                            <p class="mb-0">
+                                <a href="https://www.google.com/maps/search/?api=1&query=Streepweg+6,+2220+Heist-op-den-Berg"
+                                   target="_blank" rel="noopener noreferrer" class="contact-link">
+                                    Streepweg 6<br>2220 Heist-op-den-Berg
+                                </a>
+                            </p>
                         </div>
                     </div>
 
@@ -441,7 +416,12 @@
                         </div>
                         <div>
                             <p class="contact-info-label">Magazijn</p>
-                            <p class="mb-0">Lerrekensstraat 25b poort 3<br>2220 Heist-op-den-Berg</p>
+                            <p class="mb-0">
+                                <a href="https://www.google.com/maps/search/?api=1&query=Lerrekensstraat+25b,+2220+Heist-op-den-Berg"
+                                   target="_blank" rel="noopener noreferrer" class="contact-link">
+                                    Lerrekensstraat 25b poort 3<br>2220 Heist-op-den-Berg
+                                </a>
+                            </p>
                         </div>
                     </div>
 
@@ -465,6 +445,13 @@
                         </div>
                     </div>
 
+                </div>
+
+                <div class="contact-buyback-card">
+                    <h3 class="contact-buyback-title">Zelf dozen of restpartij verkopen?</h3>
+                    <p class="contact-buyback-text mb-0">
+                        Wij kopen steeds goede recuperatiedozen en restpartijen op — hiervoor betalen we beduidend meer dan de prijs voor oud karton.
+                    </p>
                 </div>
 
             </div>

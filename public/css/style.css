@@ -1775,12 +1775,12 @@ textarea.form-control {
 }
 
 .contact-intro {
-  max-width: 820px;
-  margin: 0 auto 2.5rem;
+  max-width: 720px;
+  margin: 0 auto 2.25rem;
   text-align: center;
   font-size: 1.05rem;
-  line-height: 1.7;
-  color: #374151;
+  line-height: 1.65;
+  color: #4b5563;
 }
 
 .contact-card {
@@ -1789,11 +1789,85 @@ textarea.form-control {
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
 }
 
-.contact-label {
+.contact-side-col {
+  gap: 1.25rem;
+}
+
+.contact-intent-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.contact-intent-option {
+  margin: 0;
+  cursor: pointer;
+}
+
+.contact-intent-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact-intent-option span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #f9fafb;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #374151;
+  transition: all 0.18s ease;
+}
+
+.contact-intent-option input:checked + span {
+  background: #fff3eb;
+  border-color: #f16821;
+  color: #c2410c;
+  box-shadow: 0 0 0 1px #f16821;
+}
+
+.contact-intent-option:hover span {
+  border-color: #f16821;
+}
+
+.contact-buyback-card {
+  background: #fff7f2;
+  border: 1px solid #fed7aa;
+  border-left: 4px solid #f16821;
+  border-radius: 12px;
+  padding: 1.35rem 1.5rem;
+}
+
+.contact-buyback-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #9a3412;
+  margin-bottom: 0.4rem;
+}
+
+.contact-buyback-text {
   font-size: 0.95rem;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+.contact-label {
+  font-size: 0.92rem;
   font-weight: 600;
   color: #1f2937;
   margin-bottom: 0.35rem;
+}
+
+.form-control::placeholder {
+  color: #9ca3af;
+  font-size: 0.95rem;
 }
 
 .contact-info-item {
@@ -1880,6 +1954,9 @@ textarea.form-control {
     padding: 1.25rem;
   }
   .size-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-intent-group {
     grid-template-columns: 1fr;
   }
 }
