@@ -728,20 +728,6 @@ body.menu-open .mobile-drawer {
   color: var(--ink-muted);
 }
 
-.size-bar-track {
-  width: 100%;
-  height: 5px;
-  border-radius: 999px;
-  background: #eceef2;
-  overflow: hidden;
-}
-
-.size-bar-fill {
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--primary) 0%, #fb923c 100%);
-}
-
 .size-meta {
   display: flex;
   align-items: center;
@@ -781,6 +767,38 @@ body.menu-open .mobile-drawer {
 .size-note {
   font-size: 0.85rem;
   color: var(--ink-muted);
+}
+
+.verpakking-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.verpakking-list li {
+  position: relative;
+  padding-left: 1.25rem;
+  font-size: 1.05rem;
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.verpakking-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.verpakking-list .verpakking-group-start {
+  margin-top: 0.65rem;
 }
 
 .assortiment-footer {
@@ -920,50 +938,6 @@ textarea.form-control {
   height: auto;
   min-height: 125px;
   resize: vertical;
-}
-
-.contact-intent-group {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem;
-}
-
-.contact-intent-option {
-  position: relative;
-  cursor: pointer;
-}
-
-.contact-intent-option input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.contact-intent-option span {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  height: 100%;
-  padding: 0.65rem 0.9rem;
-  border: 1px solid #d1d5db;
-  border-radius: 10px;
-  background: #f9fafb;
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--ink-body);
-  transition: all 0.18s ease;
-}
-
-.contact-intent-option input:checked + span {
-  background: var(--primary-soft);
-  border-color: var(--primary);
-  color: #c2410c;
-  box-shadow: 0 0 0 1px var(--primary);
-}
-
-.contact-intent-option:hover span {
-  border-color: var(--primary);
 }
 
 .contact-info-item {
@@ -1146,8 +1120,7 @@ textarea.form-control {
     padding: 1.5rem;
   }
 
-  .form-row-2,
-  .contact-intent-group {
+  .form-row-2 {
     grid-template-columns: 1fr;
   }
 

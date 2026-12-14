@@ -35,19 +35,16 @@
         };
     }
 
-    function renderBoxCard(item, maxRef) {
+    function renderBoxCard(item) {
         if (!item.parsed) {
             return '<li class="size-card" data-wall=""><span class="size-dims">' + escapeHtml(item.raw) + '</span></li>';
         }
 
-        var pct = Math.max(16, Math.min(100, Math.round((item.maxDim / maxRef) * 100)));
         var meta = '';
         if (item.wall === 'dg') {
-            meta += '<span class="size-badge size-badge-dg">Dubbelgolf</span>';
+            meta += '<span class="size-badge size-badge-dg">Dubbele golf</span>';
         } else if (item.wall === 'eg') {
-            meta += '<span class="size-badge size-badge-eg">Enkelgolf</span>';
-        } else if (item.wall === 'be') {
-            meta += '<span class="size-badge size-badge-be">BE-golf</span>';
+            meta += '<span class="size-badge size-badge-eg">Enkele golf</span>';
         }
 
         if (item.note) {
@@ -59,7 +56,6 @@
             '<div class="size-card-top">' +
                 '<span class="size-dims">' + item.l + ' × ' + item.b + ' × ' + item.h + ' <span class="size-cm">cm</span></span>' +
             '</div>' +
-            '<div class="size-bar-track" aria-hidden="true"><div class="size-bar-fill" style="width:' + pct + '%"></div></div>' +
             (meta ? '<div class="size-meta">' + meta + '</div>' : '') +
             '</li>';
     }
@@ -75,69 +71,33 @@
             }
         }
 
-        var maxRef = 80;
         var wallTypes = {};
         for (var k = 0; k < items.length; k++) {
-            if (items[k].parsed) {
-                if (items[k].maxDim > maxRef) maxRef = items[k].maxDim;
-                if (items[k].wall) wallTypes[items[k].wall] = true;
+            if (items[k].parsed && (items[k].wall === 'dg' || items[k].wall === 'eg')) {
+                wallTypes[items[k].wall] = true;
             }
         }
 
-        var tiers = [
-            { label: 'Groot', range: 'vanaf 55 cm', items: [] },
-            { label: 'Middel', range: '30 – 54 cm', items: [] },
-            { label: 'Klein', range: 'tot 29 cm', items: [] }
-        ];
-
-        for (var m = 0; m < items.length; m++) {
-            var it = items[m];
-            if (!it.parsed || it.l >= 55) {
-                tiers[0].items.push(it);
-            } else if (it.l >= 30) {
-                tiers[1].items.push(it);
-            } else {
-                tiers[2].items.push(it);
-            }
-        }
-
-        var activeTiers = tiers.filter(function (t) { return t.items.length > 0; });
         var html = '<div class="box-catalogue">';
 
         var wallKeys = Object.keys(wallTypes);
         if (wallKeys.length > 1) {
             html += '<div class="wall-filter-bar" role="group" aria-label="Filter op kartondikte">' +
                 '<button type="button" class="wall-filter-btn active" data-filter="all">Alle</button>';
-            if (wallTypes.dg) {
-                html += '<button type="button" class="wall-filter-btn" data-filter="dg">Dubbelgolf</button>';
-            }
             if (wallTypes.eg) {
-                html += '<button type="button" class="wall-filter-btn" data-filter="eg">Enkelgolf</button>';
+                html += '<button type="button" class="wall-filter-btn" data-filter="eg">Enkele golf</button>';
             }
-            if (wallTypes.be) {
-                html += '<button type="button" class="wall-filter-btn" data-filter="be">BE-golf</button>';
+            if (wallTypes.dg) {
+                html += '<button type="button" class="wall-filter-btn" data-filter="dg">Dubbele golf</button>';
             }
             html += '</div>';
         }
 
-        var showTierHeader = activeTiers.length > 1;
-        for (var a = 0; a < activeTiers.length; a++) {
-            var tier = activeTiers[a];
-            html += '<div class="size-tier">';
-            if (showTierHeader) {
-                html += '<div class="size-tier-header">' +
-                    '<span class="size-tier-title">' + tier.label + '</span>' +
-                    '<span class="size-tier-range">' + tier.range + '</span>' +
-                    '</div>';
-            }
-            html += '<ul class="size-grid">';
-            for (var c = 0; c < tier.items.length; c++) {
-                html += renderBoxCard(tier.items[c], maxRef);
-            }
-            html += '</ul></div>';
+        html += '<ul class="size-grid">';
+        for (var c = 0; c < items.length; c++) {
+            html += renderBoxCard(items[c]);
         }
-
-        html += '</div>';
+        html += '</ul></div>';
         el.innerHTML = html;
     }
 
@@ -178,15 +138,10 @@
                 b.classList.toggle('active', b === btn);
             });
 
-            catalogue.querySelectorAll('.size-tier').forEach(function (tier) {
-                var visibleCount = 0;
-                tier.querySelectorAll('.size-card').forEach(function (card) {
-                    var wall = card.getAttribute('data-wall');
-                    var match = filter === 'all' || wall === filter;
-                    card.hidden = !match;
-                    if (match) visibleCount++;
-                });
-                tier.hidden = visibleCount === 0;
+            catalogue.querySelectorAll('.size-card').forEach(function (card) {
+                var wall = card.getAttribute('data-wall');
+                var match = filter === 'all' || wall === filter;
+                card.hidden = !match;
             });
         });
 
