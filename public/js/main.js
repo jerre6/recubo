@@ -42,13 +42,13 @@
 
         var meta = '';
         if (item.wall === 'dg') {
-            meta += '<span class="size-badge size-badge-dg">Dubbele golf</span>';
+            meta += '<span class="size-badge">dg</span>';
         } else if (item.wall === 'eg') {
-            meta += '<span class="size-badge size-badge-eg">Enkele golf</span>';
+            meta += '<span class="size-badge">eg</span>';
         }
 
         if (hasAnyNote) {
-            var noteLabel = item.note ? item.note.charAt(0).toUpperCase() + item.note.slice(1) : '';
+            var noteLabel = item.note ? item.note.toLowerCase() : '';
             meta += '<span class="size-note">' + escapeHtml(noteLabel) + '</span>';
         }
 
@@ -73,30 +73,11 @@
             return item.parsed && Boolean(item.note);
         });
 
-        if (items.length <= 4) {
-            var singleHtml = '<div class="box-catalogue"><div class="size-columns size-columns--single"><ul class="size-list">';
-            for (var s = 0; s < items.length; s++) {
-                singleHtml += renderBoxRow(items[s], hasAnyNote);
-            }
-            singleHtml += '</ul></div></div>';
-            el.innerHTML = singleHtml;
-            return;
+        var html = '<div class="box-catalogue"><ul class="size-list">';
+        for (var k = 0; k < items.length; k++) {
+            html += renderBoxRow(items[k], hasAnyNote);
         }
-
-        var mid = Math.ceil(items.length / 2);
-        var leftItems = items.slice(0, mid);
-        var rightItems = items.slice(mid);
-
-        var html = '<div class="box-catalogue"><div class="size-columns">';
-        html += '<ul class="size-list">';
-        for (var a = 0; a < leftItems.length; a++) {
-            html += renderBoxRow(leftItems[a], hasAnyNote);
-        }
-        html += '</ul><ul class="size-list">';
-        for (var b = 0; b < rightItems.length; b++) {
-            html += renderBoxRow(rightItems[b], hasAnyNote);
-        }
-        html += '</ul></div></div>';
+        html += '</ul></div>';
         el.innerHTML = html;
     }
 
