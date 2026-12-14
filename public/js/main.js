@@ -35,9 +35,9 @@
         };
     }
 
-    function renderBoxCard(item) {
+    function renderBoxRow(item, hasAnyNote) {
         if (!item.parsed) {
-            return '<li class="size-card" data-wall=""><span class="size-dims">' + escapeHtml(item.raw) + '</span></li>';
+            return '<li class="size-row"><span class="size-dims">' + escapeHtml(item.raw) + '</span></li>';
         }
 
         var meta = '';
@@ -47,16 +47,14 @@
             meta += '<span class="size-badge size-badge-eg">Enkele golf</span>';
         }
 
-        if (item.note) {
-            var noteLabel = item.note.charAt(0).toUpperCase() + item.note.slice(1);
+        if (hasAnyNote) {
+            var noteLabel = item.note ? item.note.charAt(0).toUpperCase() + item.note.slice(1) : '';
             meta += '<span class="size-note">' + escapeHtml(noteLabel) + '</span>';
         }
 
-        return '<li class="size-card" data-wall="' + item.wall + '">' +
-            '<div class="size-card-top">' +
-                '<span class="size-dims">' + item.l + ' × ' + item.b + ' × ' + item.h + ' <span class="size-cm">cm</span></span>' +
-            '</div>' +
-            (meta ? '<div class="size-meta">' + meta + '</div>' : '') +
+        return '<li class="size-row">' +
+            '<span class="size-dims">' + item.l + ' × ' + item.b + ' × ' + item.h + ' <span class="size-cm">cm</span></span>' +
+            (meta ? '<span class="size-meta">' + meta + '</span>' : '') +
             '</li>';
     }
 
@@ -71,33 +69,34 @@
             }
         }
 
-        var wallTypes = {};
-        for (var k = 0; k < items.length; k++) {
-            if (items[k].parsed && (items[k].wall === 'dg' || items[k].wall === 'eg')) {
-                wallTypes[items[k].wall] = true;
+        var hasAnyNote = items.some(function (item) {
+            return item.parsed && Boolean(item.note);
+        });
+
+        if (items.length <= 4) {
+            var singleHtml = '<div class="box-catalogue"><div class="size-columns size-columns--single"><ul class="size-list">';
+            for (var s = 0; s < items.length; s++) {
+                singleHtml += renderBoxRow(items[s], hasAnyNote);
             }
+            singleHtml += '</ul></div></div>';
+            el.innerHTML = singleHtml;
+            return;
         }
 
-        var html = '<div class="box-catalogue">';
+        var mid = Math.ceil(items.length / 2);
+        var leftItems = items.slice(0, mid);
+        var rightItems = items.slice(mid);
 
-        var wallKeys = Object.keys(wallTypes);
-        if (wallKeys.length > 1) {
-            html += '<div class="wall-filter-bar" role="group" aria-label="Filter op kartondikte">' +
-                '<button type="button" class="wall-filter-btn active" data-filter="all">Alle</button>';
-            if (wallTypes.eg) {
-                html += '<button type="button" class="wall-filter-btn" data-filter="eg">Enkele golf</button>';
-            }
-            if (wallTypes.dg) {
-                html += '<button type="button" class="wall-filter-btn" data-filter="dg">Dubbele golf</button>';
-            }
-            html += '</div>';
+        var html = '<div class="box-catalogue"><div class="size-columns">';
+        html += '<ul class="size-list">';
+        for (var a = 0; a < leftItems.length; a++) {
+            html += renderBoxRow(leftItems[a], hasAnyNote);
         }
-
-        html += '<ul class="size-grid">';
-        for (var c = 0; c < items.length; c++) {
-            html += renderBoxCard(items[c]);
+        html += '</ul><ul class="size-list">';
+        for (var b = 0; b < rightItems.length; b++) {
+            html += renderBoxRow(rightItems[b], hasAnyNote);
         }
-        html += '</ul></div>';
+        html += '</ul></div></div>';
         el.innerHTML = html;
     }
 
@@ -126,26 +125,7 @@
             });
         });
 
-        // 3. Wall-type filter pills
-        document.addEventListener('click', function (e) {
-            var btn = e.target.closest('.wall-filter-btn');
-            if (!btn) return;
-            var filter = btn.getAttribute('data-filter');
-            var catalogue = btn.closest('.box-catalogue');
-            if (!catalogue) return;
-
-            catalogue.querySelectorAll('.wall-filter-btn').forEach(function (b) {
-                b.classList.toggle('active', b === btn);
-            });
-
-            catalogue.querySelectorAll('.size-card').forEach(function (card) {
-                var wall = card.getAttribute('data-wall');
-                var match = filter === 'all' || wall === filter;
-                card.hidden = !match;
-            });
-        });
-
-        // 4. Sticky header & active nav link scroll-spy
+        // 3. Sticky header & active nav link scroll-spy
         var header = document.getElementById('site-header');
         var sections = ['section-home', 'section-voordelen', 'section-assortiment', 'section-contact']
             .map(function (id) { return document.getElementById(id); })
