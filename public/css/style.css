@@ -522,6 +522,8 @@ body.menu-open .mobile-drawer {
    ========================================================================== */
 
 .assortiment-shell {
+  max-width: 740px;
+  margin: 0 auto;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -544,9 +546,9 @@ body.menu-open .mobile-drawer {
   background: transparent;
   border: 1px solid transparent;
   border-radius: 10px;
-  padding: 0.7rem 1.35rem;
+  padding: 0.65rem 1rem;
   font-family: inherit;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--ink-body);
   cursor: pointer;
