@@ -522,7 +522,7 @@ body.menu-open .mobile-drawer {
    ========================================================================== */
 
 .assortiment-shell {
-  max-width: 740px;
+  max-width: 660px;
   margin: 0 auto;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -535,8 +535,8 @@ body.menu-open .mobile-drawer {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.45rem;
-  padding: 0.6rem;
+  gap: 0.25rem;
+  padding: 0.55rem;
   background: var(--surface-subtle);
   border-bottom: 1px solid var(--border);
 }
@@ -546,9 +546,9 @@ body.menu-open .mobile-drawer {
   background: transparent;
   border: 1px solid transparent;
   border-radius: 10px;
-  padding: 0.65rem 1rem;
+  padding: 0.6rem 0.85rem;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--ink-body);
   cursor: pointer;
@@ -567,7 +567,7 @@ body.menu-open .mobile-drawer {
 }
 
 .assortiment-body {
-  padding: 2rem;
+  padding: 2rem 3.5rem;
 }
 
 .tab-pane {
